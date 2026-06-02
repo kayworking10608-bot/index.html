@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>通知流程圖</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{background:#0E0E1C;font-family:'Noto Sans TC',sans-serif;color:#ccc;display:flex;flex-direction:column;align-items:center;padding:28px 16px 40px;min-height:100vh}
+h1{color:#fff;font-size:20px;letter-spacing:4px;margin-bottom:4px}
+.sub{color:#5555AA;font-size:12px;margin-bottom:24px}
+
+.diagram{background:#14142A;border:1px solid #252540;border-radius:18px;padding:20px 24px;box-shadow:0 20px 60px rgba(0,0,0,.5);width:820px;max-width:100%}
+
+/* section */
+.section{margin-bottom:6px}
+.section-header{display:flex;align-items:center;gap:10px;margin-bottom:10px;padding:5px 10px;border-radius:6px}
+.section-num{font-size:11px;font-weight:700;letter-spacing:1px;opacity:.9}
+.section-divider{height:1px;background:#2A2A4A;margin:14px 0}
+
+/* row = trigger nodes → dept node → receiver node */
+.row{display:flex;align-items:center;gap:0;margin-bottom:8px}
+
+/* columns */
+.col-trigger{width:220px;display:flex;flex-direction:column;gap:6px;flex-shrink:0}
+.col-arrow{width:52px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.col-dept{width:185px;flex-shrink:0}
+.col-arrow2{width:52px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;flex-shrink:0}
+.col-receivers{display:flex;flex-direction:column;gap:6px;flex:1}
+
+/* node cards */
+.node{border-radius:10px;padding:7px 12px;font-size:12px;font-weight:700;border:2px solid;background:#181828;cursor:pointer;transition:background .25s,color .25s,opacity .25s;user-select:none;white-space:nowrap}
+.node .nsub{font-size:9.5px;font-weight:400;color:#8888AA;margin-top:1px;transition:color .25s}
+.node .nicon{font-size:16px;margin-right:6px}
+.node.trigger{border-radius:22px}
+.node.dept{border-width:2px}
+.node.receiver{border-width:1.5px}
+.node.active{color:#fff!important}
+.node.active .nsub{color:rgba(255,255,255,.8)!important}
+.node.dim{opacity:.13}
+
+/* arrows */
+.arrow{color:#555;font-size:18px;line-height:1}
+.arrow-label{font-size:9px;color:#666;text-align:center;line-height:1.3;margin-top:2px}
+
+/* legend */
+.legend{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:18px}
+.legend-item{display:flex;align-items:center;gap:6px;font-size:11px;color:#7777AA}
+.legend-dot{width:24px;height:3px;border-radius:2px}
+
+#info-bar{margin-top:14px;background:#1A1A2E;border-radius:10px;padding:9px 20px;font-size:12px;color:#BBBBDD;text-align:center;max-width:560px;opacity:0;transition:opacity .3s;border:1px solid transparent}
+#info-bar.on{opacity:1}
+</style>
+</head>
+<body>
+<h1>通知流程圖</h1>
+<p class="sub">點選任一節點，查看對應的通知路徑</p>
+
+<div class="diagram" id="diagram">
+
+  <!-- ① 現場店長 -->
+  <div class="section" data-section="store">
+    <div class="section-header">
+      <span class="section-num" style="color:#C07030">① 現場店長</span>
+    </div>
+    <div class="row" id="row-store">
+      <div class="col-trigger">
+        <div class="node trigger" data-id="repair" style="border-color:#C07030;color:#C07030"><span class="nicon">🔧</span>現場維修<div class="nsub">設備故障、空間損壞</div></div>
+        <div class="node trigger" data-id="staff_meal" style="border-color:#2E8B57;color:#2E8B57"><span class="nicon">🍱</span>員工餐狀況<div class="nsub">品質、數量、異常回報</div></div>
+        <div class="node trigger" data-id="equipment" style="border-color:#1A6A8A;color:#1A6A8A"><span class="nicon">🏗️</span>大型設備採購<div class="nsub">冷氣、冰箱、廚具等</div></div>
+      </div>
+      <div class="col-arrow"><div class="arrow" style="color:#C07030">→</div></div>
+      <div class="col-dept">
+        <div class="node dept" data-id="store_mgr" style="border-color:#C07030;color:#C07030"><span class="nicon">🏪</span>現場店長<div class="nsub">現場狀況通報</div></div>
+      </div>
+      <div class="col-arrow2">
+        <div style="text-align:center"><div class="arrow" style="color:#C07030">→</div><div class="arrow-label" style="color:#C07030">狀況回報<br>申請處理</div></div>
+      </div>
+      <div class="col-receivers">
+        <div class="node receiver" data-id="hq_boss" style="border-color:#2B5A9A;color:#2B5A9A"><span class="nicon">🏛️</span>總部 + Boss<div class="nsub">人事/維修/設備統籌</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section-divider"></div>
+
+  <!-- ② 人資部門 -->
+  <div class="section" data-section="hr">
+    <div class="section-header">
+      <span class="section-num" style="color:#7C5CBF">② 人資部門</span>
+    </div>
+    <div class="row" id="row-hr">
+      <div class="col-trigger">
+        <div class="node trigger" data-id="hr_manager" style="border-color:#7C5CBF;color:#7C5CBF"><span class="nicon">👔</span>店長異動<div class="nsub">新進／離職／調任</div></div>
+        <div class="node trigger" data-id="hr_staff" style="border-color:#A07FD8;color:#A07FD8"><span class="nicon">🔄</span>門市人員異動<div class="nsub">一般員工異動</div></div>
+      </div>
+      <div class="col-arrow"><div class="arrow" style="color:#7C5CBF">→</div></div>
+      <div class="col-dept">
+        <div class="node dept" data-id="hr_dept" style="border-color:#7C5CBF;color:#7C5CBF"><span class="nicon">🏢</span>人資部門<div class="nsub">人事通知發起</div></div>
+      </div>
+      <div class="col-arrow2">
+        <div style="text-align:center"><div class="arrow" style="color:#7C5CBF">→</div><div class="arrow-label" style="color:#7C5CBF">系統權限<br>人事紀錄</div></div>
+        <div style="text-align:center;margin-top:6px"><div class="arrow" style="color:#A07FD8">→</div><div class="arrow-label" style="color:#A07FD8">調動通知<br>交接安排</div></div>
+      </div>
+      <div class="col-receivers">
+        <div class="node receiver" data-id="hq_boss_hr" style="border-color:#2B5A9A;color:#2B5A9A"><span class="nicon">🏛️</span>總部 + Boss<div class="nsub">系統權限、人事紀錄</div></div>
+        <div class="node receiver" data-id="store_recv" style="border-color:#3A7A5A;color:#3A7A5A"><span class="nicon">📋</span>現場店長<div class="nsub">接收調動通知</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section-divider"></div>
+
+  <!-- ③ 行銷部門 -->
+  <div class="section" data-section="mkt">
+    <div class="section-header">
+      <span class="section-num" style="color:#B84A1A">③ 行銷部門</span>
+    </div>
+    <div class="row" id="row-mkt">
+      <div class="col-trigger">
+        <div class="node trigger" data-id="marketing_event" style="border-color:#B84A1A;color:#B84A1A"><span class="nicon">📣</span>行銷活動<div class="nsub">促銷、節慶、新方案</div></div>
+        <div class="node trigger" data-id="menu_change" style="border-color:#2A7A4A;color:#2A7A4A"><span class="nicon">🍽️</span>菜單異動<div class="nsub">新品、下架、價格調整</div></div>
+      </div>
+      <div class="col-arrow"><div class="arrow" style="color:#B84A1A">→</div></div>
+      <div class="col-dept">
+        <div class="node dept" data-id="mkt_dept" style="border-color:#B84A1A;color:#B84A1A"><span class="nicon">📢</span>行銷部門<div class="nsub">活動／菜單通知</div></div>
+      </div>
+      <div class="col-arrow2">
+        <div style="text-align:center"><div class="arrow" style="color:#7A5A2B">→</div><div class="arrow-label" style="color:#7A5A2B">預算申請<br>物料採購</div></div>
+      </div>
+      <div class="col-receivers">
+        <div class="node receiver" data-id="accounting" style="border-color:#7A5A2B;color:#7A5A2B"><span class="nicon">📊</span>會計 + 採購<div class="nsub">預算核准 / 物料備貨</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section-divider"></div>
+
+  <!-- ④ Boss -->
+  <div class="section" data-section="boss">
+    <div class="section-header">
+      <span class="section-num" style="color:#D4A017">④ Boss</span>
+    </div>
+    <div class="row" id="row-boss">
+      <div class="col-trigger">
+        <div class="node trigger" data-id="ops_event" style="border-color:#D4A017;color:#D4A017"><span class="nicon">🏢</span>開店/裝潢/移址/營運/開發菜單<div class="nsub">重大營運變動</div></div>
+      </div>
+      <div class="col-arrow"><div class="arrow" style="color:#D4A017">→</div></div>
+      <div class="col-dept">
+        <div class="node dept" data-id="boss" style="border-color:#D4A017;color:#D4A017"><span class="nicon">👑</span>Boss<div class="nsub">重大決策通知</div></div>
+      </div>
+      <div class="col-arrow2">
+        <div style="text-align:center"><div class="arrow" style="color:#D4A017">→</div><div class="arrow-label" style="color:#D4A017">現場執行<br>準備事項</div></div>
+        <div style="text-align:center;margin-top:6px"><div class="arrow" style="color:#D4A017">→</div><div class="arrow-label" style="color:#D4A017">行政協調<br>資源調配</div></div>
+      </div>
+      <div class="col-receivers">
+        <div class="node receiver" data-id="store_recv_boss" style="border-color:#3A7A5A;color:#3A7A5A"><span class="nicon">📋</span>現場店長<div class="nsub">接收營運通知</div></div>
+        <div class="node receiver" data-id="hq_ops" style="border-color:#2B6A7A;color:#2B6A7A"><span class="nicon">🗂️</span>總部<div class="nsub">接收營運相關通知</div></div>
+      </div>
+    </div>
+  </div>
+
+</div><!-- /diagram -->
+
+<div class="legend">
+  <div class="legend-item"><div class="legend-dot" style="background:#C07030"></div>現場狀況 → 總部+Boss</div>
+  <div class="legend-item"><div class="legend-dot" style="background:#7C5CBF"></div>店長異動 → 總部+Boss</div>
+  <div class="legend-item"><div class="legend-dot" style="background:#A07FD8"></div>門市人員異動 → 店長</div>
+  <div class="legend-item"><div class="legend-dot" style="background:#B84A1A"></div>行銷活動 / 菜單異動</div>
+  <div class="legend-item"><div class="legend-dot" style="background:#D4A017"></div>開店/裝潢/移址/營運/開發菜單</div>
+</div>
+
+<div id="info-bar"></div>
+
+<script>
+const highlightMap = {
+  repair:          ["repair","store_mgr","hq_boss"],
+  staff_meal:      ["staff_meal","store_mgr","hq_boss"],
+  equipment:       ["equipment","store_mgr","hq_boss"],
+  store_mgr:       ["repair","staff_meal","equipment","store_mgr","hq_boss"],
+  hq_boss:         ["repair","staff_meal","equipment","store_mgr","hq_boss"],
+
+  hr_manager:      ["hr_manager","hr_dept","hq_boss_hr"],
+  hr_staff:        ["hr_staff","hr_dept","store_recv"],
+  hr_dept:         ["hr_manager","hr_staff","hr_dept","hq_boss_hr","store_recv"],
+  hq_boss_hr:      ["hr_manager","hr_dept","hq_boss_hr"],
+  store_recv:      ["hr_staff","hr_dept","store_recv"],
+
+  marketing_event: ["marketing_event","mkt_dept","accounting"],
+  menu_change:     ["menu_change","mkt_dept","accounting"],
+  mkt_dept:        ["marketing_event","menu_change","mkt_dept","accounting"],
+  accounting:      ["marketing_event","menu_change","mkt_dept","accounting"],
+
+  ops_event:       ["ops_event","boss","store_recv_boss","hq_ops"],
+  boss:            ["ops_event","boss","store_recv_boss","hq_ops"],
+  store_recv_boss: ["ops_event","boss","store_recv_boss"],
+  hq_ops:          ["ops_event","boss","hq_ops"],
+};
+
+const nodeColors = {};
+document.querySelectorAll(".node[data-id]").forEach(n => {
+  nodeColors[n.dataset.id] = n.style.color;
+});
+
+let selected = null;
+
+document.querySelectorAll(".node[data-id]").forEach(n => {
+  n.addEventListener("click", () => {
+    const id = n.dataset.id;
+    selected = selected === id ? null : id;
+    render();
+  });
+});
+
+function render() {
+  const hl = selected ? highlightMap[selected] : null;
+  document.querySelectorAll(".node[data-id]").forEach(n => {
+    const id = n.dataset.id;
+    const active = hl ? hl.includes(id) : null;
+    n.classList.remove("active","dim");
+    n.style.background = "#181828";
+    n.style.color = nodeColors[id];
+    const sub = n.querySelector(".nsub");
+    if (sub) sub.style.color = "#8888AA";
+
+    if (active === true) {
+      n.classList.add("active");
+      n.style.background = nodeColors[id];
+      n.style.color = "#fff";
+    } else if (active === false) {
+      n.classList.add("dim");
+    }
+  });
+
+  const bar = document.getElementById("info-bar");
+  if (selected) {
+    const node = document.querySelector(`.node[data-id="${selected}"]`);
+    const icon = node ? node.querySelector(".nicon")?.textContent || "" : "";
+    const label = node ? node.childNodes[1]?.textContent?.trim() || selected : selected;
+    bar.innerHTML = `<span style="color:${nodeColors[selected]}">${icon} ${label}</span> 的通知路徑已標示 — 點選其他節點或再次點選以取消`;
+    bar.style.borderColor = nodeColors[selected] + "55";
+    bar.classList.add("on");
+  } else {
+    bar.classList.remove("on");
+  }
+}
+</script>
+</body>
+</html>
